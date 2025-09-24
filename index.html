@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>एमएलएम योजना विस्तारित प्रस्तुति</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            color: #333;
+        }
+        .slide-card {
+            background-color: white;
+            border-radius: 2rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            padding: 2.5rem;
+            margin: 2rem auto;
+            max-width: 900px;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #6366f1, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .bg-purple-gradient {
+            background: linear-gradient(45deg, #a855f7, #6366f1);
+        }
+        .slide {
+            display: none;
+        }
+        .slide.active {
+            display: block;
+            animation: fadeIn 1s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .slide-heading {
+            font-size: 3rem;
+            font-weight: 800;
+        
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex flex-col min-h-screen">
+
+    <div class="flex-grow flex items-center justify-center">
+        <div class="w-full mx-4">
+            <div id="slide-container" class="slide-card text-center transition-all duration-500">
+                
+                <!-- Slide 1: Title & Executive Summary -->
+                <!-- <div id="slide-1" class="slide active">
+                    <h1 class="slide-heading gradient-text">एमएलएम योजना प्रस्ताव</h1>
+                    <p class="text-xl font-semibold text-gray-700">एक स्थायी भविष्य का निर्माण</p>
+                    <p class="mt-8 text-md text-gray-600">यह दस्तावेज़ एक व्यापक, पीढ़ी-आधारित एमएलएम योजना प्रस्तुत करता है। हमारा मॉडल एक संपन्न, नैतिक समुदाय बनाने के लिए व्यक्तिगत प्रयास और सामूहिक टीम की सफलता दोनों को पुरस्कृत करता है।</p>
+                </div> -->
+
+                <!-- Slide 2: Company Vision & Mission -->
+                <!-- <div id="slide-2" class="slide">
+                    <h2 class="slide-heading gradient-text">हमारा दृष्टिकोण और मिशन</h2>
+                    <div class="text-left space-y-6">
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-2 text-gray-800">दृष्टिकोण</h3>
+                            <p class="text-lg text-gray-600">सशक्त उद्यमियों का एक वैश्विक समुदाय बनाना जो एक निष्पक्ष, पारदर्शी और पुरस्कृत व्यावसायिक मंच के माध्यम से अपने सपनों को प्राप्त करें।</p>
+                        </div>
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-2 text-gray-800">मिशन</h3>
+                            <p class="text-lg text-gray-600">उच्च-गुणवत्ता वाले, नवीन उत्पाद प्रदान करना जो जीवन को बेहतर बनाते हैं, जबकि हमारे सदस्यों को एक सफल और स्थायी व्यवसाय बनाने के लिए आवश्यक उपकरण, प्रशिक्षण और सहायता प्रदान करते हैं।</p>
+                        </div>
+                    </div>
+                </div> -->
+
+                <!-- Slide 3: The Joining Pack -->
+                <!-- <div id="slide-3" class="slide">
+                    <h2 class="slide-heading gradient-text">जॉइनिंग पैक</h2>
+                    <p class="text-xl text-gray-600">हमारे अवसर का प्रवेश द्वार ₹5,000 की एकमुश्त राशि है। यह सिर्फ एक शुल्क नहीं है, बल्कि एक ऐसा निवेश है जो पहले दिन से ही ठोस मूल्य प्रदान करता है।</p>
+                    <div class="mt-8 flex justify-center">
+                        <div class="bg-purple-500 text-white rounded-full h-48 w-48 flex items-center justify-center flex-shrink-0 shadow-lg">
+                            <span class="text-5xl font-bold">₹5,000</span>
+                        </div>
+                    </div>
+                </div> -->
+
+                <!-- Slide 4: Membership Value Proposition -->
+                <!-- <div id="slide-4" class="slide">
+                    <h2 class="slide-heading gradient-text">मूल्य प्रस्ताव</h2>
+                    <ul class="list-disc list-inside text-left text-lg text-gray-700 space-y-4">
+                        <li>**₹1,500 मूल्य का उत्पाद:** गुणवत्ता का प्रत्यक्ष अनुभव करने के लिए एक प्रीमियम, फ्लैगशिप उत्पाद।</li>
+                        <li>**आवश्यक डिजिटल उपकरण:** व्यवसाय के लिए एक व्यक्तिगत वेबसाइट, रीयल-टाइम डैशबोर्ड और मोबाइल ऐप।</li>
+                        <li>**विशेष प्रशिक्षण पहुंच:** उत्पाद ज्ञान, बिक्री तकनीक और टीम-निर्माण कौशल पर व्यापक प्रशिक्षण।</li>
+                    </ul>
+                </div> -->
+
+                <!-- Slide 5: Financial Breakdown -->
+                <!-- <div id="slide-5" class="slide">
+                    <h2 class="slide-heading gradient-text">वित्तीय वितरण</h2>
+                    <p class="text-xl text-gray-600">₹5,000 की जॉइनिंग राशि को स्थिरता के लिए रणनीतिक रूप से आवंटित किया गया है।</p>
+                    <div class="flex flex-wrap justify-center items-center mt-8 gap-8">
+                        <div class="flex flex-col items-center text-center">
+                            <div class="bg-blue-500 rounded-full h-32 w-32 flex items-center justify-center text-white font-bold text-3xl shadow-md">
+                                30%
+                            </div>
+                            <p class="mt-3 text-lg font-semibold text-blue-700">कमीशन पूल</p>
+                        </div>
+                        <div class="flex flex-col items-center text-center">
+                            <div class="bg-teal-500 rounded-full h-32 w-32 flex items-center justify-center text-white font-bold text-3xl shadow-md">
+                                30%
+                            </div>
+                            <p class="mt-3 text-lg font-semibold text-teal-700">उत्पाद लागत</p>
+                        </div>
+                        <div class="flex flex-col items-center text-center">
+                            <div class="bg-indigo-500 rounded-full h-32 w-32 flex items-center justify-center text-white font-bold text-3xl shadow-md">
+                                40%
+                            </div>
+                            <p class="mt-3 text-lg font-semibold text-indigo-700">कंपनी मार्जिन</p>
+                        </div>
+                    </div>
+                </div> -->
+
+                <!-- Slide 6: The Generation-Based Payout Model -->
+                <!-- <div id="slide-6" class="slide">
+                    <h2 class="slide-heading gradient-text">पीढ़ी-आधारित भुगतान मॉडल</h2>
+                    <p class="text-xl text-gray-600">हमारी योजना एक पीढ़ी मॉडल पर बनी है, जो प्रत्येक स्तर पर असीमित चौड़ाई को बढ़ावा देती है। यह एक अधिक स्थिर और लचीला नेटवर्क बनाता है जो व्यापक और गहन टीम निर्माण दोनों को पुरस्कृत करता है।</p>
+                </div> -->
+
+                <!-- Slide 7: Six Income Streams Overview -->
+                <div id="slide-7" class="slide">
+                    <h2 class="slide-heading gradient-text">छह आय के स्रोत</h2>
+                    <ul class="list-decimal list-inside space-y-4 text-gray-700 text-left md:text-center text-lg">
+                        <li>डायरेक्ट स्पॉन्सर बोनस</li>
+                        <li>लेवल इनकम</li>
+                        <li>टीम सेल्स बोनस</li>
+                        <li>रैंक एडवांसमेंट बोनस</li>
+                        <li>रिवॉर्ड और लाइफस्टाइल इंसेंटिव</li>
+                        <li>लाइफटाइम रॉयल्टी इनकम</li>
+                    </ul>
+                </div>
+
+                <!-- Slide 8: Direct Sponsor Bonus -->
+                <div id="slide-8" class="slide">
+                    <h2 class="slide-heading gradient-text">डायरेक्ट स्पॉन्सर बोनस</h2>
+                    <p class="text-xl text-gray-600">यह सबसे तत्काल आय का स्रोत है। आप व्यवसाय में व्यक्तिगत रूप से पेश किए गए और प्रायोजित किए गए प्रत्येक व्यक्ति के लिए एक फ्लैट बोनस कमाते हैं।</p>
+                    <div class="mt-8">
+                        <p class="text-3xl font-bold text-purple-600">भुगतान: प्रति डायरेक्ट स्पॉन्सर ₹500 का फ्लैट भुगतान।</p>
+                        <p class="mt-4 text-md text-gray-500">उदाहरण: एक सप्ताह में 5 नए सदस्यों को प्रायोजित करने पर आपको तुरंत ₹2,500 मिलते हैं।</p>
+                    </div>
+                </div>
+
+                <!-- Slide 9: Level Income -->
+                <div id="slide-9" class="slide">
+                    <h2 class="slide-heading gradient-text">लेवल इनकम</h2>
+                    <p class="text-xl text-gray-600">हमारी योजना का दिल, यह आपको आपकी पूरी डाउनलाइन के विकास के लिए पुरस्कृत करता है, जो 12 पीढ़ियों तक गहरा है। भुगतान ₹1,500 के कमीशन पूल से आता है।</p>
+                </div>
+
+                <!-- Slide 10: Level Income Payout Structure -->
+                <div id="slide-10" class="slide">
+                    <h2 class="slide-heading gradient-text">लेवल इनकम भुगतान</h2>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left rounded-xl overflow-hidden shadow-lg">
+                            <thead class="bg-gray-200">
+                                <tr>
+                                    <th class="p-3 text-lg font-semibold">लेवल</th>
+                                    <th class="p-3 text-lg font-semibold">भुगतान (₹)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="bg-gray-50"><td>पहला (डायरेक्ट)</td><td>500</td></tr>
+                                <tr class="bg-white"><td>दूसरा</td><td>200</td></tr>
+                                <tr class="bg-gray-50"><td>तीसरा</td><td>150</td></tr>
+                                <tr class="bg-white"><td>चौथा</td><td>100</td></tr>
+                                <tr class="bg-gray-50"><td>पांचवा</td><td>100</td></tr>
+                                <tr class="bg-white"><td>छठा-नौवां</td><td>75</td></tr>
+                                <tr class="bg-gray-50"><td>दसवां-बारहवां</td><td>50</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Slide 11: Level Income - Potential Earnings -->
+                <div id="slide-11" class="slide">
+                    <h2 class="slide-heading gradient-text">लेवल इनकम की क्षमता</h2>
+                    <p class="text-xl text-gray-600">टीम के विकास का चक्रवृद्धि प्रभाव समय के साथ घातीय आय क्षमता को जन्म दे सकता है।</p>
+                    <div class="mt-8 text-left max-w-xl mx-auto space-y-2">
+                        <p class="text-lg font-bold text-gray-700">3x डुप्लीकेशन मॉडल</p>
+                        <ul class="list-disc list-inside text-sm text-gray-600 space-y-1">
+                            <li>लेवल 1 (3 सदस्य): ₹1,500</li>
+                            <li>लेवल 2 (9 सदस्य): ₹1,800</li>
+                            <li>लेवल 5 (243 सदस्य): ₹24,300</li>
+                            <li>लेवल 10 (59,049 सदस्य): ₹29,52,450</li>
+                            <li>लेवल 12 (5,31,441 सदस्य): ₹4,42,86,750</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Slide 12: Team Sales Bonus -->
+                <div id="slide-12" class="slide">
+                    <h2 class="slide-heading gradient-text">टीम सेल्स बोनस</h2>
+                    <p class="text-xl text-gray-600">यह बोनस यह सुनिश्चित करता है कि खुदरा उत्पाद की बिक्री एक मुख्य फोकस बनी रहे। यह उत्पादों को स्थानांतरित करने में उनके सामूहिक प्रयास के लिए टीमों को पुरस्कृत करता है।</p>
+                    <div class="mt-8">
+                        <p class="text-3xl font-bold text-purple-600">भुगतान: आपकी टीम द्वारा एक महीने में बेचे गए प्रत्येक 100 उत्पादों के लिए ₹5,000।</p>
+                    </div>
+                </div>
+
+                <!-- Slide 13: Rank Advancement - Star & Bronze Executive -->
+                <div id="slide-13" class="slide">
+                    <h2 class="slide-heading gradient-text">रैंक एडवांसमेंट बोनस</h2>
+                    <div class="flex flex-col md:flex-row justify-center items-center gap-8">
+                        <div class="text-left w-full max-w-xs">
+                            <h3 class="text-2xl font-semibold mb-2 text-gray-800">स्टार</h3>
+                            <ul class="list-none space-y-1 text-gray-600">
+                                <li>**शर्त:** 10 प्रत्यक्ष सदस्य</li>
+                                <li>**बोनस:** ₹2,000 नकद बोनस</li>
+                                <li>**इनाम:** N/A</li>
+                                <li>**टूर:** स्थानीय रिसॉर्ट में एक सप्ताहांत की छुट्टी</li>
+                            </ul>
+                        </div>
+                        <div class="text-left w-full max-w-xs">
+                            <h3 class="text-2xl font-semibold mb-2 text-gray-800">ब्रोंज एक्जीक्यूटिव</h3>
+                            <ul class="list-none space-y-1 text-gray-600">
+                                <li>**शर्त:** कुल 25 सदस्य</li>
+                                <li>**बोनस:** ₹5,000 नकद बोनस</li>
+                                <li>**इनाम:** N/A</li>
+                                <li>**टूर:** स्थानीय रिसॉर्ट में एक सप्ताहांत की छुट्टी</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 14: Rank Advancement - Silver & Silver Executive -->
+                <div id="slide-14" class="slide">
+                    <h2 class="slide-heading gradient-text">अधिक रैंक</h2>
+                    <div class="flex flex-col md:flex-row justify-center items-center gap-8">
+                        <div class="text-left w-full max-w-xs">
+                            <h3 class="text-2xl font-semibold mb-2 text-gray-800">सिल्वर</h3>
+                            <ul class="list-none space-y-1 text-gray-600">
+                                <li>**शर्त:** कुल 50 सदस्य</li>
+                                <li>**बोनस:** ₹10,000 नकद बोनस</li>
+                                <li>**इनाम:** स्मार्टफोन</li>
+                                <li>**टूर:** स्थानीय रिसॉर्ट में एक सप्ताहांत की छुट्टी</li>
+                            </ul>
+                        </div>
+                        <div class="text-left w-full max-w-xs">
+                            <h3 class="text-2xl font-semibold mb-2 text-gray-800">सिल्वर एक्जीक्यूटिव</h3>
+                            <ul class="list-none space-y-1 text-gray-600">
+                                <li>**शर्त:** कुल 100 सदस्य</li>
+                                <li>**बोनस:** ₹15,000 नकद बोनस</li>
+                                <li>**इनाम:** लैपटॉप</li>
+                                <li>**टूर:** मनाली टूर</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 15: Rank Advancement - Gold & Gold Executive -->
+                <div id="slide-15" class="slide">
+                    <h2 class="slide-heading gradient-text">सीढ़ी चढ़ना</h2>
+                    <div class="flex flex-col md:flex-row justify-center items-center gap-8">
+                        <div class="text-left w-full max-w-xs">
+                            <h3 class="text-2xl font-semibold mb-2 text-gray-800">गोल्ड</h3>
+                            <ul class="list-none space-y-1 text-gray-600">
+                                <li>**शर्त:** कुल 200 सदस्य</li>
+                                <li>**बोनस:** ₹25,000 नकद बोनस</li>
+                                <li>**इनाम:** टैबलेट</li>
+                                <li>**टूर:** गोवा टूर</li>
+                            </ul>
+                        </div>
+                        <div class="text-left w-full max-w-xs">
+                            <h3 class="text-2xl font-semibold mb-2 text-gray-800">गोल्ड एक्जीक्यूटिव</h3>
+                            <ul class="list-none space-y-1 text-gray-600">
+                                <li>**शर्त:** कुल 350 सदस्य</li>
+                                <li>**बोनस:** ₹40,000 नकद बोनस</li>
+                                <li>**इनाम:** हाई-एंड गेमिंग कंसोल</li>
+                                <li>**टूर:** दक्षिण भारत टूर</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 16: Rank Advancement - Platinum & Diamond -->
+                <div id="slide-16" class="slide">
+                    <h2 class="slide-heading gradient-text">डायमंड का रास्ता</h2>
+                    <div class="flex flex-col md:flex-row justify-center items-center gap-8">
+                        <div class="text-left w-full max-w-xs">
+                            <h3 class="text-2xl font-semibold mb-2 text-gray-800">प्लैटिनम</h3>
+                            <ul class="list-none space-y-1 text-gray-600">
+                                <li>**शर्त:** कुल 500 सदस्य</li>
+                                <li>**बोनस:** ₹75,000 नकद बोनस</li>
+                                <li>**इनाम:** हाई-एंड मोटरसाइकिल</li>
+                                <li>**टूर:** भारत टूर (जैसे गोवा, मनाली, शिमला)</li>
+                            </ul>
+                        </div>
+                        <div class="text-left w-full max-w-xs">
+                            <h3 class="text-2xl font-semibold mb-2 text-gray-800">डायमंड</h3>
+                            <ul class="list-none space-y-1 text-gray-600">
+                                <li>**शर्त:** कुल 1,000 सदस्य</li>
+                                <li>**बोनस:** ₹1,50,000 नकद बोनस</li>
+                                <li>**इनाम:** कार</li>
+                                <li>**टूर:** दक्षिण एशिया टूर</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 17: Rank Advancement - Royal Diamond & Crown Diamond -->
+                <div id="slide-17" class="slide">
+                    <h2 class="slide-heading gradient-text">एलीट स्टेटस</h2>
+                    <div class="flex flex-col md:flex-row justify-center items-center gap-8">
+                        <div class="text-left w-full max-w-xs">
+                            <h3 class="text-2xl font-semibold mb-2 text-gray-800">रॉयल डायमंड</h3>
+                            <ul class="list-none space-y-1 text-gray-600">
+                                <li>**शर्त:** कुल 2,500 सदस्य</li>
+                                <li>**बोनस:** ₹2,50,000 नकद बोनस</li>
+                                <li>**इनाम:** परिवार-अनुकूल एसयूवी</li>
+                                <li>**टूर:** एशिया टूर</li>
+                            </ul>
+                        </div>
+                        <div class="text-left w-full max-w-xs">
+                            <h3 class="text-2xl font-semibold mb-2 text-gray-800">क्राउन डायमंड</h3>
+                            <ul class="list-none space-y-1 text-gray-600">
+                                <li>**शर्त:** कुल 5,000 सदस्य</li>
+                                <li>**बोनस:** ₹5,00,000 नकद बोनस</li>
+                                <li>**इनाम:** हाई-एंड लक्जरी घड़ी</li>
+                                <li>**टूर:** लक्जरी यूरोप टूर (स्विट्जरलैंड)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 18: Rank Advancement - Ambassador & Crown Ambassador -->
+                <div id="slide-18" class="slide">
+                    <h2 class="slide-heading gradient-text">एंबेसेडर सर्कल</h2>
+                    <div class="flex flex-col md:flex-row justify-center items-center gap-8">
+                        <div class="text-left w-full max-w-xs">
+                            <h3 class="text-2xl font-semibold mb-2 text-gray-800">एंबेसेडर</h3>
+                            <ul class="list-none space-y-1 text-gray-600">
+                                <li>**शर्त:** कुल 10,000 सदस्य</li>
+                                <li>**बोनस:** ₹10,00,000 नकद बोनस</li>
+                                <li>**इनाम:** प्रीमियम एसयूवी + लक्जरी घड़ी</li>
+                                <li>**टूर:** लक्जरी यूरोप टूर (स्विट्जरलैंड, पेरिस)</li>
+                            </ul>
+                        </div>
+                        <div class="text-left w-full max-w-xs">
+                            <h3 class="text-2xl font-semibold mb-2 text-gray-800">क्राउन एंबेसेडर</h3>
+                            <ul class="list-none space-y-1 text-gray-600">
+                                <li>**शर्त:** कुल 20,000 सदस्य</li>
+                                <li>**बोनस:** ₹20,00,000 नकद बोनस</li>
+                                <li>**इनाम:** लक्जरी सेडान (जैसे मर्सिडीज सी-क्लास)</li>
+                                <li>**टूर:** लक्जरी यूरोप टूर (स्विट्जरलैंड, पेरिस, इटली)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Slide 19: Rank Advancement - Global Ambassador & President -->
+                <div id="slide-19" class="slide">
+                    <h2 class="slide-heading gradient-text">शिखर पर पहुंचना</h2>
+                    <div class="flex flex-col md:flex-row justify-center items-center gap-8">
+                        <div class="text-left w-full max-w-xs">
+                            <h3 class="text-2xl font-semibold mb-2 text-gray-800">ग्लोबल एंबेसेडर</h3>
+                            <ul class="list-none space-y-1 text-gray-600">
+                                <li>**शर्त:** कुल 35,000 सदस्य</li>
+                                <li>**बोनस:** ₹35,00,000 नकद बोनस</li>
+                                <li>**इनाम:** पूरी तरह से भुगतान किया गया विला डाउन पेमेंट</li>
+                                <li>**टूर:** निजी चार्टर उड़ान (घरेलू)</li>
+                            </ul>
+                        </div>
+                        <div class="text-left w-full max-w-xs">
+                            <h3 class="text-2xl font-semibold mb-2 text-gray-800">प्रेसिडेंट</h3>
+                            <ul class="list-none space-y-1 text-gray-600">
+                                <li>**शर्त:** कुल 50,000 सदस्य</li>
+                                <li>**बोनस:** ₹50,00,000 नकद बोनस</li>
+                                <li>**इनाम:** लक्जरी एसयूवी (जैसे लैंड रोवर डिफेंडर)</li>
+                                <li>**टूर:** निजी चार्टर उड़ान (घरेलू)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 20: Rank Advancement - Executive President & Platinum President -->
+                <div id="slide-20" class="slide">
+                    <h2 class="slide-heading gradient-text">प्रेसिडेंशियल रैंक</h2>
+                    <div class="flex flex-col md:flex-row justify-center items-center gap-8">
+                        <div class="text-left w-full max-w-xs">
+                            <h3 class="text-2xl font-semibold mb-2 text-gray-800">एक्जीक्यूटिव प्रेसिडेंट</h3>
+                            <ul class="list-none space-y-1 text-gray-600">
+                                <li>**शर्त:** कुल 75,000 सदस्य</li>
+                                <li>**बोनस:** ₹75,00,000 नकद बोनस</li>
+                                <li>**इनाम:** पेंटहाउस डाउन पेमेंट</li>
+                                <li>**टूर:** निजी चार्टर उड़ान (राष्ट्रीय)</li>
+                            </ul>
+                        </div>
+                        <div class="text-left w-full max-w-xs">
+                            <h3 class="text-2xl font-semibold mb-2 text-gray-800">प्लैटिनम प्रेसिडेंट</h3>
+                            <ul class="list-none space-y-1 text-gray-600">
+                                <li>**शर्त:** कुल 1,00,000 सदस्य</li>
+                                <li>**बोनस:** ₹1 करोड़ नकद बोनस</li>
+                                <li>**इनाम:** हाई-एंड लक्जरी कार (जैसे पोर्श मैकन)</li>
+                                <li>**टूर:** निजी चार्टर उड़ान (अंतर्राष्ट्रीय)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 21: Rank Advancement - Royal President & Crown President -->
+                <div id="slide-21" class="slide">
+                    <h2 class="slide-heading gradient-text">शीर्ष राष्ट्रपति</h2>
+                    <div class="flex flex-col md:flex-row justify-center items-center gap-8">
+                        <div class="text-left w-full max-w-xs">
+                            <h3 class="text-2xl font-semibold mb-2 text-gray-800">रॉयल प्रेसिडेंट</h3>
+                            <ul class="list-none space-y-1 text-gray-600">
+                                <li>**शर्त:** कुल 2,50,000 सदस्य</li>
+                                <li>**बोनस:** ₹2.5 करोड़ नकद बोनस</li>
+                                <li>**इनाम:** लक्जरी संपत्ति (विला या फार्महाउस)</li>
+                                <li>**टूर:** पूरी तरह से भुगतान किया गया लक्जरी विश्व टूर</li>
+                            </ul>
+                        </div>
+                        <div class="text-left w-full max-w-xs">
+                            <h3 class="text-2xl font-semibold mb-2 text-gray-800">क्राउन प्रेसिडेंट</h3>
+                            <ul class="list-none space-y-1 text-gray-600">
+                                <li>**शर्त:** कुल 5,00,000 सदस्य</li>
+                                <li>**बोनस:** ₹5 करोड़ नकद बोनस</li>
+                                <li>**इनाम:** सुपरकार (जैसे लेम्बोर्गिनी उरुस)</li>
+                                <li>**टूर:** निजी चार्टर उड़ान के साथ पूरी तरह से भुगतान किया गया विश्व टूर</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 22: Rank Advancement - Founder & Global Founder -->
+                <div id="slide-22" class="slide">
+                    <h2 class="slide-heading gradient-text">फाउंडर स्टेटस</h2>
+                    <div class="flex flex-col md:flex-row justify-center items-center gap-8">
+                        <div class="text-left w-full max-w-xs">
+                            <h3 class="text-2xl font-semibold mb-2 text-gray-800">फाउंडर</h3>
+                            <ul class="list-none space-y-1 text-gray-600">
+                                <li>**शर्त:** कुल 10,00,000 सदस्य</li>
+                                <li>**बोनस:** ₹10 करोड़ नकद बोनस</li>
+                                <li>**इनाम:** कस्टम-निर्मित लक्जरी घर</li>
+                                <li>**टूर:** N/A</li>
+                            </ul>
+                        </div>
+                        <div class="text-left w-full max-w-xs">
+                            <h3 class="text-2xl font-semibold mb-2 text-gray-800">ग्लोबल फाउंडर</h3>
+                            <ul class="list-none space-y-1 text-gray-600">
+                                <li>**शर्त:** कुल 25,00,000 सदस्य</li>
+                                <li>**बोनस:** ₹20 करोड़ नकद बोनस</li>
+                                <li>**इनाम:** निजी नौका या निजी जेट स्वामित्व</li>
+                                <li>**टूर:** निजी चार्टर उड़ान के साथ पूरी तरह से भुगतान किया गया विश्व टूर</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 23: Rank Advancement - Chairman & Legacy Chairman -->
+                <div id="slide-23" class="slide">
+                    <h2 class="slide-heading gradient-text">परम रैंक</h2>
+                    <div class="flex flex-col md:flex-row justify-center items-center gap-8">
+                        <div class="text-left w-full max-w-xs">
+                            <h3 class="text-2xl font-semibold mb-2 text-gray-800">चेयरमैन</h3>
+                            <ul class="list-none space-y-1 text-gray-600">
+                                <li>**शर्त:** कुल 50,00,000 सदस्य</li>
+                                <li>**बोनस:** ₹50 करोड़ नकद बोनस</li>
+                                <li>**इनाम:** कंपनी के लाभ पर रॉयल्टी साझेदारी</li>
+                                <li>**टूर:** आपकी अपनी लक्जरी उड़ान में पूरी तरह से भुगतान किया गया विश्व टूर</li>
+                            </ul>
+                        </div>
+                        <div class="text-left w-full max-w-xs">
+                            <h3 class="text-2xl font-semibold mb-2 text-gray-800">लेगेसी चेयरमैन</h3>
+                            <ul class="list-none space-y-1 text-gray-600">
+                                <li>**शर्त:** कुल 1,00,00,000 सदस्य</li>
+                                <li>**बोनस:** ₹100 करोड़ नकद बोनस</li>
+                                <li>**इनाम:** एक कंपनी वर्टिकल का पूर्ण स्वामित्व</li>
+                                <li>**टूर:** लाइफटाइम अवशिष्ट आय</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 24: Lifetime Royalty Income -->
+                <div id="slide-24" class="slide">
+                    <h2 class="slide-heading gradient-text">लाइफटाइम रॉयल्टी इनकम</h2>
+                    <p class="text-xl text-gray-600">यह सफलता का शिखर है। एक बार जब आप डायमंड रैंक हासिल कर लेते हैं और उसे बनाए रखते हैं, तो आप हर महीने कुल कंपनी टर्नओवर से लगातार **1% रॉयल्टी** कमाते हैं। यह निष्क्रिय आय की एक शक्तिशाली विरासत बनाता है।</p>
+                </div>
+
+                <!-- Slide 25: Sustainability & Growth Strategy -->
+                <div id="slide-25" class="slide">
+                    <h2 class="slide-heading gradient-text">स्थिरता और विकास</h2>
+                    <ul class="list-disc list-inside text-left text-lg text-gray-700 space-y-4">
+                        <li>**नींव के रूप में उत्पाद:** हमारी योजना हमारे उत्पादों के मूल्य पर बनी है, जो स्थिरता सुनिश्चित करती है।</li>
+                        <li>**पीढ़ी मॉडल की शक्ति:** प्रत्येक स्तर पर असीमित चौड़ाई एक मजबूत और स्थिर आधार बनाती है।</li>
+                        <li>**व्यापक सहायता प्रणाली:** हम निरंतर प्रशिक्षण, विपणन सामग्री और समर्पित ग्राहक सेवा प्रदान करते हैं।</li>
+                    </ul>
+                </div>
+                
+                <!-- Slide 26: Business Building Phase 1 -->
+                <div id="slide-26" class="slide">
+                    <h2 class="slide-heading gradient-text">चरण 1: लॉन्च और सीखें</h2>
+                    <p class="text-xl text-gray-600">आपके पहले 30 दिन सीखने और अपने पहले कुछ प्रत्यक्ष सदस्यों को प्रायोजित करने के बारे में हैं ताकि तुरंत कमाई शुरू हो सके।</p>
+                    <ul class="list-disc list-inside text-left text-lg text-gray-700 mt-6 space-y-2">
+                        <li>उत्पाद को जानें</li>
+                        <li>बुनियादी प्रशिक्षण पूरा करें</li>
+                        <li>"ड्रीम लिस्ट" और "नेम लिस्ट" बनाएं</li>
+                        <li>अपने पहले 3-5 सदस्यों को साझा करें और प्रायोजित करें</li>
+                    </ul>
+                </div>
+
+                <!-- Slide 27: Business Building Phase 2 & 3 -->
+                <div id="slide-27" class="slide">
+                    <h2 class="slide-heading gradient-text">चरण 2 और 3: निर्माण और नेतृत्व</h2>
+                    <p class="text-xl text-gray-600">एक सक्रिय सदस्य से एक नेता बनने का आपका मार्ग जो दूसरों को प्रशिक्षित करता है और पूरी टीम की सफलता को आगे बढ़ाता है।</p>
+                    <ul class="list-disc list-inside text-left text-lg text-gray-700 mt-6 space-y-2">
+                        <li>**चरण 2:** एक नेता बनें, डुप्लीकेशन पर ध्यान केंद्रित करें, और स्टार रैंक का लक्ष्य रखें।</li>
+                        <li>**चरण 3:** अपने नेताओं को प्रशिक्षित करें, बिक्री मात्रा पर ध्यान केंद्रित करें, और उच्चतम रैंक के लिए प्रयास करें।</li>
+                    </ul>
+                </div>
+
+                <!-- Slide 28: Sample Payouts - Bronze Builder & Silver Achiever -->
+                <div id="slide-28" class="slide">
+                    <h2 class="slide-heading gradient-text">नमूना भुगतान</h2>
+                    <div class="flex flex-col md:flex-row justify-center items-center gap-8 text-left">
+                        <div class="bg-gray-50 p-6 rounded-lg shadow">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">ब्रोंज बिल्डर</h3>
+                            <p class="text-md text-gray-600">10 सदस्यों की टीम</p>
+                            <p class="text-lg font-semibold text-gray-700 mt-2">कुल संभावित कमाई: <span class="text-purple-600">₹4,400+</span></p>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg shadow">
+                            <h3 class="text-xl font-bold text-gray-800 mb-2">सिल्वर अचीवर</h3>
+                            <p class="text-md text-gray-600">50 सदस्यों की टीम</p>
+                            <p class="text-lg font-semibold text-gray-700 mt-2">कुल संभावित कमाई: <span class="text-purple-600">₹16,250+</span></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Slide 29: Sample Payouts - Diamond Leader -->
+                <div id="slide-29" class="slide">
+                    <h2 class="slide-heading gradient-text">डायमंड लीडर भुगतान</h2>
+                    <p class="text-xl text-gray-600">यह वह जगह है जहां चक्रवृद्धि प्रभाव वास्तव में भुगतान करता है, जिसमें गहरी टीम के विकास से पर्याप्त आवर्ती भुगतान होता है।</p>
+                    <ul class="list-disc list-inside text-left text-lg text-gray-700 mt-6 space-y-2 max-w-xl mx-auto">
+                        <li>**डायरेक्ट स्पॉन्सर बोनस:** ₹12,500</li>
+                        <li>**लेवल इनकम:** कई स्तरों पर 1,000 सदस्यों की एक टीम से आय।</li>
+                        <li>**कुल संभावित भुगतान:** सभी स्रोतों के संयुक्त प्रभाव से मासिक भुगतान लाखों रुपये में हो सकता है।</li>
+                    </ul>
+                </div>
+
+                <!-- Slide 30: Ethical Guidelines & Conclusion -->
+                <div id="slide-30" class="slide">
+                    <h2 class="slide-heading gradient-text">नैतिक दिशानिर्देश</h2>
+                    <p class="text-xl text-gray-600">हमारा व्यवसाय सत्यनिष्ठा और सम्मान पर बना है। हम उम्मीद करते हैं कि सभी सदस्य उच्चतम नैतिक मानकों का पालन करेंगे।</p>
+                    <ul class="list-disc list-inside text-left text-lg text-gray-700 mt-6 space-y-2 max-w-xl mx-auto">
+                        <li>कोई अवास्तविक आय का दावा नहीं</li>
+                        <li>ईमानदार उत्पाद प्रतिनिधित्व</li>
+                        <li>सम्मानजनक आचरण</li>
+                        <li>कानूनों का पालन</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="flex justify-between mt-8 max-w-2xl mx-auto">
+                <button id="prev-btn" class="px-6 py-2 bg-gray-300 text-gray-800 rounded-full font-bold shadow-md hover:bg-gray-400 transition-colors duration-300">पिछला</button>
+                <button id="next-btn" class="px-6 py-2 bg-purple-600 text-white rounded-full font-bold shadow-md hover:bg-purple-700 transition-colors duration-300">अगला</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        const nextBtn = document.getElementById('next-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        let currentSlide = 0;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (i === index) {
+                    slide.classList.add('active');
+                }
+            });
+            updateButtons(index);
+        }
+
+        function updateButtons(index) {
+            prevBtn.disabled = index === 0;
+            nextBtn.disabled = index === slides.length - 1;
+            prevBtn.classList.toggle('opacity-50', prevBtn.disabled);
+            prevBtn.classList.toggle('cursor-not-allowed', prevBtn.disabled);
+            nextBtn.classList.toggle('opacity-50', nextBtn.disabled);
+            nextBtn.classList.toggle('cursor-not-allowed', nextBtn.disabled);
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+                showSlide(currentSlide);
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 0) {
+                currentSlide--;
+                showSlide(currentSlide);
+            }
+        });
+
+        // Initial display
+        showSlide(currentSlide);
+    </script>
+</body>
+</html>
